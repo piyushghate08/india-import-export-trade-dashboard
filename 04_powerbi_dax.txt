@@ -1,0 +1,16 @@
+POWER BI: DAX MEASURES (Table = trade_data_clean)
+------------------------------------------------
+Total Trade Value = SUM(trade_data_clean[trade_value_usd])
+Total Profit      = SUM(trade_data_clean[profit_usd])
+Profit Margin %   = DIVIDE([Total Profit],[Total Trade Value])
+Total Orders      = DISTINCTCOUNT(trade_data_clean[order_id])
+Export Value      = CALCULATE([Total Trade Value], trade_data_clean[trade_type]="Export")
+Import Value      = CALCULATE([Total Trade Value], trade_data_clean[trade_type]="Import")
+Trade Balance     = [Export Value] - [Import Value]
+Delay Rate %      = DIVIDE(SUM(trade_data_clean[is_delayed]),[Total Orders])
+Avg Delivery Days = AVERAGE(trade_data_clean[delivery_days])
+Shipping Cost %   = DIVIDE(SUM(trade_data_clean[shipping_cost_usd]),[Total Trade Value])
+Value LY          = CALCULATE([Total Trade Value], SAMEPERIODLASTYEAR(DateTable[Date]))
+YoY Growth %      = DIVIDE([Total Trade Value]-[Value LY],[Value LY])
+
+DateTable = CALENDAR(DATE(2023,1,1), DATE(2025,12,31))   -- mark as date table, relate to order_date
